@@ -4,13 +4,13 @@ on:
   schedule:
     - cron: '0 3 * * *'
   workflow_dispatch:
-  
+
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
       - name: Trigger Printful Sync
-        run: curl -X POST "${{ secrets.SITE_URL }}/api/sync/printful" -H "Authorization: Bearer ${{ secrets.SYNC_SECRET }}" -f --retry 3 --retry-delay 5
+        run: curl -X POST "${{ secrets.SITE_URL }}/api/cron/sync/printful" -H "Authorization: Bearer ${{ secrets.SYNC_SECRET }}"
 
       - name: Log result
         if: success()
